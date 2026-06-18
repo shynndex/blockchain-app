@@ -1,0 +1,82 @@
+[
+  {
+    "wallet_address": "0x1234567890abcdef1234567890abcdef12345678",
+    "full_name": "Nguyễn Văn An",
+    "date_of_birth": "1985-03-15",
+    "gender": "Nam",
+    "phone": "0901234567",
+    "email": "an.nguyen@email.com",
+    "address": "123 Nguyễn Huệ, Quận 1, TP.HCM",
+    "blood_type": "O+",
+    "allergies": ["Penicillin"],
+    "emergency_contact": {
+      "name": "Nguyễn Thị Bình",
+      "relationship": "Vợ",
+      "phone": "0912345678"
+    }
+  },
+  {
+    "wallet_address": "0xabcdefabcdefabcdefabcdefabcdefabcdefabcd",
+    "full_name": "Trần Thị Bình",
+    "date_of_birth": "1990-07-22",
+    "gender": "Nữ",
+    "phone": "0912345678",
+    "email": "binh.tran@email.com",
+    "address": "456 Lê Lợi, Quận 3, TP.HCM",
+    "blood_type": "A+",
+    "allergies": [],
+    "emergency_contact": {
+      "name": "Trần Văn Cường",
+      "relationship": "Chồng",
+      "phone": "0923456789"
+    }
+  },
+  {
+    "wallet_address": "0x1111222233334444555566667777888899990000",
+    "full_name": "Lê Hoàng Dũng",
+    "date_of_birth": "1978-11-03",
+    "gender": "Nam",
+    "phone": "0923456789",
+    "email": "dung.le@email.com",
+    "address": "789 Võ Văn Tần, Quận 3, TP.HCM",
+    "blood_type": "B+",
+    "allergies": ["Aspirin", "Shellfish"],
+    "emergency_contact": {
+      "name": "Lê Thị Mai",
+      "relationship": "Mẹ",
+      "phone": "0934567890"
+    }
+  },
+  {
+    "wallet_address": "0xaaaaaabbbbbbbcccccdddddd11111222223333",
+    "full_name": "Phạm Minh Châu",
+    "date_of_birth": "1995-02-14",
+    "gender": "Nữ",
+    "phone": "0934567890",
+    "email": "chau.pham@email.com",
+    "address": "321 Cách Mạng Tháng 8, Quận 10, TP.HCM",
+    "blood_type": "AB+",
+    "allergies": [],
+    "emergency_contact": {
+      "name": "Phạm Văn Thành",
+      "relationship": "Bố",
+      "phone": "0945678901"
+    }
+  },
+  {
+    "wallet_address": "0x999998888877777666665555544444333332222",
+    "full_name": "Hoàng Thị Thu",
+    "date_of_birth": "1988-09-20",
+    "gender": "Nữ",
+    "phone": "0945678901",
+    "email": "thu.hoang@email.com",
+    "address": "654 Lý Thường Kiệt, Quận 11, TP.HCM",
+    "blood_type": "O-",
+    "allergies": ["Ibuprofen"],
+    "emergency_contact": {
+      "name": "Hoàng Văn Nam",
+      "relationship": "Chồng",
+      "phone": "0956789012"
+    }
+  }
+]

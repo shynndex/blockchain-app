@@ -1,0 +1,46 @@
+{
+  "_format": "hh3-sol-build-info-1",
+  "id": "solc-0_8_20-ecdbc58f0deae88c78a58050010c4bd343bfe980",
+  "solcVersion": "0.8.20",
+  "solcLongVersion": "0.8.20+commit.a1b79de6",
+  "compilerType": "solc",
+  "userSourceNameMap": {
+    "contracts/EMRContract.sol": "project/contracts/EMRContract.sol"
+  },
+  "input": {
+    "language": "Solidity",
+    "settings": {
+      "evmVersion": "shanghai",
+      "optimizer": {
+        "enabled": true,
+        "runs": 200
+      },
+      "outputSelection": {
+        "*": {
+          "": [
+            "ast"
+          ],
+          "*": [
+            "abi",
+            "evm.bytecode.linkReferences",
+            "evm.bytecode.object",
+            "evm.bytecode.opcodes",
+            "evm.bytecode.sourceMap",
+            "evm.deployedBytecode.immutableReferences",
+            "evm.deployedBytecode.linkReferences",
+            "evm.deployedBytecode.object",
+            "evm.deployedBytecode.opcodes",
+            "evm.deployedBytecode.sourceMap",
+            "evm.methodIdentifiers"
+          ]
+        }
+      },
+      "remappings": []
+    },
+    "sources": {
+      "project/contracts/EMRContract.sol": {
+        "content": "// SPDX-License-Identifier: MIT\npragma solidity ^0.8.20;\n\n/**\n * @title EMRContract\n * @notice Smart contract for Electronic Medical Record management\n * @dev Stores record hashes and consent on Sepolia testnet\n */\ncontract EMRContract {\n    // ============================================\n    // Events\n    // ============================================\n    event RecordHashStored(\n        address indexed patient,\n        address indexed doctor,\n        bytes32 recordHash,\n        string recordType,\n        uint256 timestamp\n    );\n\n    event ConsentGranted(\n        address indexed patient,\n        address indexed doctor,\n        string consentType,\n        uint256 expiresAt,\n        uint256 timestamp\n    );\n\n    event ConsentRevoked(\n        address indexed patient,\n        address indexed doctor,\n        string consentType,\n        uint256 timestamp\n    );\n\n    event AuditLogCreated(\n        address indexed user,\n        string action,\n        bytes32 dataHash,\n        uint256 timestamp\n    );\n\n    // ============================================\n    // Structs\n    // ============================================\n    struct Consent {\n        bool granted;\n        uint256 expiresAt;\n        string consentType;\n    }\n\n    struct RecordHash {\n        bytes32 hash;\n        uint256 timestamp;\n        string recordType;\n    }\n\n    // ============================================\n    // State Variables\n    // ============================================\n    // patient => doctor => Consent\n    mapping(address => mapping(address => Consent)) public consents;\n\n    // patient => RecordHash[]\n    mapping(address => RecordHash[]) public patientRecords;\n\n    // patient => record count\n    mapping(address => uint256) public recordCounts;\n\n    // ============================================\n    // Modifiers\n    // ============================================\n    modifier validAddress(address _addr) {\n        require(_addr != address(0), \"Invalid address\");\n        _;\n    }\n\n    // ============================================\n    // Functions\n    // ============================================\n\n    /**\n     * @notice Store a record hash on-chain\n     * @param _hash The SHA-256 hash of the medical record\n     * @param _recordType The type of record (visit, lab_result, etc.)\n     */\n    function storeRecordHash(\n        bytes32 _hash,\n        string memory _recordType\n    ) external {\n        require(_hash != bytes32(0), \"Invalid hash\");\n        require(bytes(_recordType).length > 0, \"Invalid record type\");\n\n        patientRecords[msg.sender].push(RecordHash({\n            hash: _hash,\n            timestamp: block.timestamp,\n            recordType: _recordType\n        }));\n\n        recordCounts[msg.sender]++;\n\n        emit RecordHashStored(\n            msg.sender,\n            msg.sender,\n            _hash,\n            _recordType,\n            block.timestamp\n        );\n    }\n\n    /**\n     * @notice Grant consent to a doctor\n     * @param _doctor The doctor's wallet address\n     * @param _consentType The type of consent (view_records, edit_records, share_records)\n     * @param _expiresAt The expiration timestamp (0 for no expiry)\n     */\n    function grantConsent(\n        address _doctor,\n        string memory _consentType,\n        uint256 _expiresAt\n    ) external validAddress(_doctor) {\n        require(bytes(_consentType).length > 0, \"Invalid consent type\");\n        require(\n            _expiresAt == 0 || _expiresAt > block.timestamp,\n            \"Expiry must be in the future\"\n        );\n\n        consents[msg.sender][_doctor] = Consent({\n            granted: true,\n            expiresAt: _expiresAt,\n            consentType: _consentType\n        });\n\n        emit ConsentGranted(\n            msg.sender,\n            _doctor,\n            _consentType,\n            _expiresAt,\n            block.timestamp\n        );\n    }\n\n    /**\n     * @notice Revoke consent from a doctor\n     * @param _doctor The doctor's wallet address\n     * @param _consentType The type of consent to revoke\n     */\n    function revokeConsent(\n        address _doctor,\n        string memory _consentType\n    ) external validAddress(_doctor) {\n        consents[msg.sender][_doctor].granted = false;\n\n        emit ConsentRevoked(\n            msg.sender,\n            _doctor,\n            _consentType,\n            block.timestamp\n        );\n    }\n\n    /**\n     * @notice Check if a doctor has valid consent from a patient\n     * @param _patient The patient's wallet address\n     * @param _doctor The doctor's wallet address\n     * @return True if consent is valid and not expired\n     */\n    function checkConsent(\n        address _patient,\n        address _doctor\n    ) external view returns (bool) {\n        Consent memory c = consents[_patient][_doctor];\n        if (!c.granted) return false;\n        if (c.expiresAt > 0 && block.timestamp > c.expiresAt) return false;\n        return true;\n    }\n\n    /**\n     * @notice Get all record hashes for a patient\n     * @param _patient The patient's wallet address\n     * @return Array of record hashes\n     */\n    function getPatientRecords(\n        address _patient\n    ) external view returns (RecordHash[] memory) {\n        return patientRecords[_patient];\n    }\n\n    /**\n     * @notice Get the total number of records for a patient\n     * @param _patient The patient's wallet address\n     * @return Record count\n     */\n    function getRecordCount(\n        address _patient\n    ) external view returns (uint256) {\n        return recordCounts[_patient];\n    }\n}\n"
+      }
+    }
+  }
+}

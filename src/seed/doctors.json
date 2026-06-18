@@ -1,0 +1,47 @@
+[
+  {
+    "wallet_address": "0x9876543210fedcba9876543210fedcba98765432",
+    "full_name": "BS. Lê Minh Dũng",
+    "specialization": "Nội khoa",
+    "license_number": "BN-2020-1234",
+    "hospital": "Bệnh viện Chợ Rẫy",
+    "phone": "0934567890",
+    "email": "dung.le@choray.vn"
+  },
+  {
+    "wallet_address": "0xdeadbeefdeadbeefdeadbeefdeadbeefdeadbeef",
+    "full_name": "BS. Phạm Thị Em",
+    "specialization": "Ngoại khoa",
+    "license_number": "BN-2021-5678",
+    "hospital": "Bệnh viện FV",
+    "phone": "0945678901",
+    "email": "em.pham@fv-hospital.com"
+  },
+  {
+    "wallet_address": "0x1212121212121212121212121212121212121212",
+    "full_name": "BS. Nguyễn Văn Phúc",
+    "specialization": "Tim mạch",
+    "license_number": "BN-2019-9012",
+    "hospital": "Bệnh viện Đại học Y Dược",
+    "phone": "0956789012",
+    "email": "phuc.nguyen@ouh.vn"
+  },
+  {
+    "wallet_address": "0x3434343434343434343434343434343434343434",
+    "full_name": "BS. Trần Thị Giang",
+    "specialization": "Nhi khoa",
+    "license_number": "BN-2022-3456",
+    "hospital": "Bệnh viện Nhi Đồng 1",
+    "phone": "0967890123",
+    "email": "giang.tran@nhi1.vn"
+  },
+  {
+    "wallet_address": "0x5656565656565656565656565656565656565656",
+    "full_name": "BS. Võ Thanh Hùng",
+    "specialization": "Da liễu",
+    "license_number": "BN-2023-7890",
+    "hospital": "Bệnh viện Da liễu TP.HCM",
+    "phone": "0978901234",
+    "email": "hung.vo@dalieu.vn"
+  }
+]

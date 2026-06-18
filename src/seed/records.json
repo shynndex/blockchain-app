@@ -1,0 +1,141 @@
+[
+  {
+    "patient_wallet": "0x1234567890abcdef1234567890abcdef12345678",
+    "doctor_wallet": "0x9876543210fedcba9876543210fedcba98765432",
+    "record_type": "visit",
+    "title": "Khám tổng quát",
+    "description": "Bệnh nhân đến khám tổng quát định kỳ, không có triệu chứng bất thường",
+    "diagnosis": "Khỏe mạnh, không phát hiện bệnh",
+    "treatment": "Không cần điều trị",
+    "medications": [],
+    "vital_signs": {
+      "blood_pressure": "120/80",
+      "heart_rate": 72,
+      "temperature": 36.5,
+      "weight": 70,
+      "height": 170
+    }
+  },
+  {
+    "patient_wallet": "0x1234567890abcdef1234567890abcdef12345678",
+    "doctor_wallet": "0x9876543210fedcba9876543210fedcba98765432",
+    "record_type": "lab_result",
+    "title": "Xét nghiệm máu định kỳ",
+    "description": "Xét nghiệm máu tổng quát định kỳ 6 tháng",
+    "lab_results": [
+      {
+        "test_name": "Hemoglobin",
+        "value": 14.5,
+        "unit": "g/dL",
+        "reference_range": "12-16",
+        "is_normal": true
+      },
+      {
+        "test_name": "White Blood Cells",
+        "value": 7.5,
+        "unit": "10^3/µL",
+        "reference_range": "4.5-11",
+        "is_normal": true
+      },
+      {
+        "test_name": "Glucose",
+        "value": 95,
+        "unit": "mg/dL",
+        "reference_range": "70-100",
+        "is_normal": true
+      },
+      {
+        "test_name": "Cholesterol",
+        "value": 210,
+        "unit": "mg/dL",
+        "reference_range": "<200",
+        "is_normal": false
+      }
+    ]
+  },
+  {
+    "patient_wallet": "0x1234567890abcdef1234567890abcdef12345678",
+    "doctor_wallet": "0xdeadbeefdeadbeefdeadbeefdeadbeefdeadbeef",
+    "record_type": "prescription",
+    "title": "Đơn thuốc hạ mỡ máu",
+    "description": "Kê đơn thuốc hạ cholesterol sau khi xét nghiệm",
+    "diagnosis": "Tăng cholesterol máu",
+    "treatment": "Điều trị nội khoa",
+    "medications": [
+      {
+        "name": "Atorvastatin",
+        "dosage": "10mg",
+        "frequency": "1 lần/ngày",
+        "duration": "3 tháng"
+      },
+      {
+        "name": "Omega-3",
+        "dosage": "1000mg",
+        "frequency": "2 lần/ngày",
+        "duration": "3 tháng"
+      }
+    ]
+  },
+  {
+    "patient_wallet": "0xabcdefabcdefabcdefabcdefabcdefabcdefabcd",
+    "doctor_wallet": "0x9876543210fedcba9876543210fedcba98765432",
+    "record_type": "visit",
+    "title": "Khám thai định kỳ",
+    "description": "Khám thai lần thứ 2, thai phụ mang thai 20 tuần",
+    "diagnosis": "Thai 20 tuần, phát triển bình thường",
+    "treatment": "Tiếp tục theo dõi, hẹn tái khám sau 4 tuần",
+    "vital_signs": {
+      "blood_pressure": "110/70",
+      "heart_rate": 80,
+      "temperature": 36.6,
+      "weight": 58,
+      "height": 160
+    }
+  },
+  {
+    "patient_wallet": "0xabcdefabcdefabcdefabcdefabcdefabcdefabcd",
+    "doctor_wallet": "0x1212121212121212121212121212121212121212",
+    "record_type": "lab_result",
+    "title": "Xét nghiệm máu thai kỳ",
+    "description": "Xét nghiệm máu định kỳ cho thai phụ",
+    "lab_results": [
+      {
+        "test_name": "Hemoglobin",
+        "value": 11.2,
+        "unit": "g/dL",
+        "reference_range": "11-15",
+        "is_normal": true
+      },
+      {
+        "test_name": "Iron",
+        "value": 45,
+        "unit": "µg/dL",
+        "reference_range": "60-170",
+        "is_normal": false
+      },
+      {
+        "test_name": "Glucose",
+        "value": 85,
+        "unit": "mg/dL",
+        "reference_range": "70-100",
+        "is_normal": true
+      }
+    ]
+  },
+  {
+    "patient_wallet": "0x1111222233334444555566667777888899990000",
+    "doctor_wallet": "0xdeadbeefdeadbeefdeadbeefdeadbeefdeadbeef",
+    "record_type": "imaging",
+    "title": "X-quang ngực",
+    "description": "Chụp X-quang ngực kiểm tra, nghi ngờ viêm phổi",
+    "diagnosis": "Viêm phổi phải mức độ nhẹ",
+    "treatment": "Kháng sinh 7 ngày, tái khám sau 1 tuần",
+    "attachments": [
+      {
+        "name": "chest-xray-right.jpg",
+        "type": "image/jpeg",
+        "url": "metadata-only"
+      }
+    ]
+  }
+]
